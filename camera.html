@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bethel Live — Camera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261101a">
+</head>
+<body class="control campage">
+<div class="cam-wrap">
+
+  <div class="topbar">
+    <div class="brand">Bethel Live<small>Camera</small></div>
+    <div class="conn" id="conn"><i></i><span id="conn-t">connecting…</span></div>
+  </div>
+
+  <div class="selfview-box">
+    <video id="self" autoplay playsinline webkit-playsinline muted></video>
+    <div class="selfview-idle" id="self-idle">Camera preview appears here</div>
+    <div class="onair" id="onair" hidden>● ON AIR</div>
+    <div class="viewers" id="viewers" hidden>0 viewers</div>
+  </div>
+
+  <div class="card">
+    <input id="cam-name" class="text-input" autocapitalize="words" enterkeyhint="done"
+           placeholder="Name this camera (e.g. Boss's phone)" value="Phone camera">
+    <select id="cam-pick" class="text-input"><option value="">Default camera</option></select>
+    <button class="btn gold wide" id="go">▶ Join as camera</button>
+    <button class="btn wide danger" id="stop" hidden>■ Stop camera</button>
+    <div class="msg ok" id="cam-msg">Tap “Join as camera”, allow access, and this device shows up in the control page.</div>
+  </div>
+
+</div>
+<script type="module" src="camera.js?v=20260815a"></script>
+</body>
+</html>

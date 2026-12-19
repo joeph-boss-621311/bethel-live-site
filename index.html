@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bethel Live — Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261128b">
+</head>
+<body class="control">
+<div class="app">
+
+  <!-- ── COMMAND RAIL (left on desktop, top on mobile) ── -->
+  <aside class="rail">
+    <div class="topbar">
+      <div class="brand">Bethel Live<small>Control</small></div>
+      <div class="conn" id="conn"><i></i><span id="conn-t">connecting…</span></div>
+    </div>
+
+    <div class="rail-links">
+      <a class="out-link" id="open-output" href="output.html" target="_blank" rel="noopener">⧉ Output screen</a>
+      <a class="out-link" href="camera.html" target="_blank" rel="noopener">📱 Join as camera</a>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-panes">
+        <div class="mini live-pane">
+          <div class="mini-label"><span class="live-dot"></span>On screen now</div>
+          <div class="mini-body" id="monitor"></div>
+        </div>
+      </div>
+    </div>
+  <div class="dock" id="dock">
+    <div class="dock-handle" id="dock-handle"><span class="dock-grip" id="dock-grip" title="Drag to move · double-tap to reset" aria-hidden="true">⠿ drag</span><span class="dock-title">Preview</span><button type="button" class="dock-toggle" id="dock-toggle" aria-label="Collapse preview" aria-expanded="true">▾</button></div>
+    <div class="mini prev-pane">
+      <div class="mini-label">Preview · not live</div>
+      <div class="mini-body" id="preview"></div>
+    </div>
+    <div class="golive">
+      <div class="golive-info">
+        <span class="golive-tag">Staged</span>
+        <span class="golive-label" id="golive-label">Nothing staged yet</span>
+      </div>
+      <div class="dock-btns">
+        <button class="btn ghost golive-blank" id="blank">Clear</button>
+        <button class="btn gold golive-btn" id="show-live" disabled>▶ Show</button>
+      </div>
+    </div>
+  </div>
+  </aside>
+
+  <!-- ── CONTENT (card grid on desktop, one section at a time on mobile) ── -->
+  <main class="content">
+    <nav class="secnav" id="secnav">
+      <a href="#sec-scripture" data-target="scripture" class="on"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6"/></svg><span>Scripture</span></a>
+      <a href="#sec-songs" data-target="songs"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Songs</span></a>
+      <a href="#sec-cameras" data-target="cameras"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg><span>Cameras</span></a>
+      <a href="#sec-stream" data-target="stream"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg><span>Stream</span></a>
+      <a href="#sec-ann" data-target="ann"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l7 4V6L7 10zM17.5 9a4 4 0 0 1 0 6"/></svg><span>Announce</span></a>
+      <a href="#sec-sermon" data-target="sermon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Sermon</span></a>
+      <a href="#sec-timer" data-target="timer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2h5"/></svg><span>Timer</span></a>
+      <a href="#sec-giving" data-target="giving"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Giving</span></a>
+    </nav>
+
+    <!-- SCRIPTURE -->
+    <div class="card on" id="sec-scripture">
+      <h2>Scripture</h2>
+      <div class="tabs" id="s-tabs">
+        <button class="tab on" data-m="type">Type</button>
+        <button class="tab" data-m="pick">Pick</button>
+        <button class="tab" data-m="search">Search</button>
+      </div>
+      <div class="tabpane" id="pane-type">
+        <div class="ref-row">
+          <div class="field-clear">
+            <input id="ref" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+                   enterkeyhint="go" placeholder="John 3:16">
+            <button class="input-x" id="ref-clear" type="button" aria-label="Clear" hidden>×</button>
+          </div>
+          <button class="btn" id="to-preview">Preview</button>
+        </div>
+        <div class="ref-suggest" id="ref-suggest" hidden></div>
+        <div class="recent" id="recent"></div>
+      </div>
+      <div class="tabpane" id="pane-pick" hidden>
+        <div class="crumbs" id="pick-crumbs"></div>
+        <div class="pick-grid" id="pick-grid"></div>
+      </div>
+      <div class="tabpane" id="pane-search" hidden>
+        <div class="field-clear">
+          <input id="search" class="text-input" inputmode="search" autocomplete="off" autocapitalize="off" autocorrect="off"
+                 spellcheck="false" placeholder="Search words… e.g. love your enemies">
+          <button class="input-x" id="search-clear" type="button" aria-label="Clear" hidden>×</button>
+        </div>
+        <div class="results" id="search-results"></div>
+      </div>
+      <div class="listen-box">
+        <div class="rotate-row">
+          <button class="btn" id="mic-btn">🎙 Listen for verses</button>
+          <label class="auto-lbl"><input type="checkbox" id="mic-auto"> Auto-show</label>
+          <label class="auto-lbl"><input type="checkbox" id="mic-act" checked> Voice actions</label>
+          <label class="auto-lbl">Accent <select id="mic-lang"><option value="en-NG">Nigerian</option><option value="en-GB">British</option><option value="en-US">American</option><option value="en-ZA">South African</option></select></label>
+        </div>
+        <div class="msg" id="mic-msg">Say “John 3 16”, “verse 18”, “next verse”, or read the verse aloud. Actions run live: “show it”, “clear the screen”, “start a 10 minute countdown”, “show the clock”, “show / hide banner”, “stop listening”.</div>
+        <div class="mic-log" id="mic-log"></div>
+      </div>
+      <div class="stepper">
+        <button class="btn" id="prev">◀ Prev verse</button>
+        <button class="btn" id="next">Next verse ▶</button>
+      </div>
+      <div class="trans-row">
+        <label for="trans">Translation</label>
+        <select id="trans"><option value="KJV">KJV</option></select>
+      </div>
+      <div class="msg" id="ref-msg"></div>
+    </div>
+
+    <!-- SONGS -->
+    <div class="card" id="sec-songs">
+      <h2>Songs <button class="link-btn" id="song-new">new</button></h2>
+      <input id="song-search" class="text-input" autocapitalize="off" placeholder="Search your songs…">
+      <div id="song-lib" class="song-lib"></div>
+      <div class="song-ed">
+        <input id="song-t" class="text-input" enterkeyhint="next" placeholder="Song title">
+        <input id="song-a" class="text-input" enterkeyhint="done" placeholder="Artist (optional)">
+        <div id="sec-list" class="sec-list"></div>
+        <button class="btn wide" id="sec-add">＋ Add section</button>
+        <div class="grid2" style="margin-top:8px">
+          <button class="btn" id="song-save">💾 Save</button>
+          <button class="btn gold" id="song-present">▶ Present</button>
+        </div>
+      </div>
+      <div class="stepper" id="song-steps" hidden>
+        <button class="btn" id="song-prev">◀ Prev</button>
+        <button class="btn" id="song-next">Next ▶</button>
+      </div>
+      <div class="setlist-wrap">
+        <div class="setlist-head"><span>Setlist</span><button class="link-btn" id="set-clear">clear</button></div>
+        <div id="set-list" class="set-list"></div>
+        <div class="grid2">
+          <button class="btn sm" id="set-add">＋ Add current</button>
+          <button class="btn gold sm" id="set-present">▶ Present set</button>
+        </div>
+      </div>
+      <div class="msg" id="song-msg"></div>
+    </div>
+
+    <!-- CAMERAS -->
+    <div class="card" id="sec-cameras">
+      <h2>Cameras <button class="link-btn" id="edit-toggle">rename</button></h2>
+      <div id="cam-list" class="cam-list"><div class="cam-empty">Waiting for the display PC…</div></div>
+      <div class="cam-hint">Tap a camera to preview it · tap again to deselect · tap another camera to switch.</div>
+      <button class="btn ghost sm" id="scr" style="margin-top:10px">🖥 Screen share (from display PC)</button>
+    </div>
+
+    <!-- LIVE STREAM -->
+    <div class="card" id="sec-stream">
+      <h2>Live Stream</h2>
+      <div class="field-clear">
+        <input id="stream-url" class="text-input" inputmode="url" autocomplete="off" autocapitalize="off"
+               autocorrect="off" spellcheck="false" enterkeyhint="go"
+               placeholder="Paste a YouTube channel/video link or Facebook Live link…">
+        <button class="input-x" id="stream-url-clear" type="button" aria-label="Clear" hidden>×</button>
+      </div>
+      <input id="stream-label" class="text-input" autocapitalize="words" enterkeyhint="done" placeholder="Label (optional) · e.g. HQ Broadcast">
+      <button class="btn gold wide" id="stream-preview">Preview stream</button>
+      <div class="recent" id="stream-recent"></div>
+      <div class="msg" id="stream-msg">
+        Tip: a YouTube <b>channel</b> link (youtube.com/channel/UC…) always shows whatever
+        HQ is currently broadcasting — paste it once, use it every week.
+      </div>
+    </div>
+
+    <!-- ANNOUNCEMENTS -->
+    <div class="card" id="sec-ann">
+      <h2>Announcements <button class="link-btn" id="ann-clear">clear all</button></h2>
+      <input id="a-title" class="text-input" enterkeyhint="next" placeholder="Title (optional)">
+      <textarea id="a-body" class="autosize" rows="1" placeholder="Announcement text…"></textarea>
+      <div class="grid2" style="margin-top:8px">
+        <button class="btn" id="a-add">＋ Add to list</button>
+        <button class="btn gold" id="a-preview">Preview it</button>
+      </div>
+      <div id="ann-list" class="ann-list"></div>
+      <div class="rotate-row">
+        <button class="btn sm" id="a-prev">◀</button>
+        <button class="btn sm" id="rotate">▶ Auto-loop</button>
+        <button class="btn sm" id="a-next">▶</button>
+        <select id="rotate-int" title="loop speed">
+          <option value="5">5s</option><option value="8" selected>8s</option><option value="12">12s</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- SERMON -->
+    <div class="card" id="sec-sermon">
+      <h2>Sermon <button class="link-btn" id="serm-new">new</button></h2>
+      <select id="serm-load" class="text-input"><option value="">— load saved sermon —</option></select>
+      <input id="serm-title" class="text-input" enterkeyhint="next" placeholder="Sermon title">
+      <input id="serm-ref" class="text-input" autocapitalize="off" autocorrect="off" placeholder="Main text (optional) · e.g. John 3:16">
+      <div class="pt-add">
+        <input id="pt-text" class="text-input" enterkeyhint="next" placeholder="Add a point…">
+        <button class="btn" id="pt-add">＋</button>
+      </div>
+      <div id="pt-list" class="pt-list"></div>
+      <div class="grid2" style="margin-top:8px">
+        <button class="btn" id="serm-save">💾 Save</button>
+        <button class="btn gold" id="serm-preach">▶ Preach</button>
+      </div>
+      <div class="stepper" id="preach-steps" hidden>
+        <button class="btn" id="pt-prev">◀ Prev</button>
+        <button class="btn" id="pt-next">Next ▶</button>
+      </div>
+      <div class="msg" id="serm-msg"></div>
+    </div>
+
+    <!-- TIMER + LOWER THIRD -->
+    <div class="card" id="sec-timer">
+      <h2>Countdown / Service timer</h2>
+      <input id="tm-in-title" class="text-input" placeholder="Title (e.g. Service starts in)" value="Service starts in">
+      <div class="grid3">
+        <button class="btn sm" data-min="5">5 min</button>
+        <button class="btn sm" data-min="10">10 min</button>
+        <button class="btn sm" data-min="15">15 min</button>
+      </div>
+      <div class="rotate-row">
+        <input id="tm-in-min" class="text-input" type="number" min="1" max="600" inputmode="numeric" placeholder="Minutes" style="margin:0">
+        <input id="tm-in-at" class="text-input" type="time" style="margin:0" title="Or count down to a clock time">
+      </div>
+      <input id="tm-in-end" class="text-input" style="margin-top:8px" placeholder="Message when it hits zero" value="We are starting">
+      <div class="rotate-row">
+        <button class="btn gold" id="tm-preview">Preview countdown</button>
+        <button class="btn" id="tm-clock-btn">Show clock</button>
+      </div>
+      <div class="msg" id="tm-msg-c"></div>
+
+      <h2 style="margin-top:18px">Lower-third banner</h2>
+      <input id="lt-name" class="text-input" placeholder="Name (e.g. Pastor Tony)">
+      <input id="lt-title" class="text-input" placeholder="Title (e.g. Senior Pastor)">
+      <div class="rotate-row">
+        <button class="btn gold" id="lt-show">Show banner</button>
+        <button class="btn" id="lt-hide">Hide banner</button>
+      </div>
+      <div class="msg" id="lt-msg">Shows over any slide or camera, separate from Preview.</div>
+    </div>
+
+    <!-- GIVING -->
+    <div class="card" id="sec-giving">
+      <h2>Giving / Offering <button class="link-btn" id="giv-reload">refresh</button></h2>
+      <input id="g-heading" class="text-input" enterkeyhint="next" placeholder="Heading (e.g. Tithes & Offerings)">
+      <input id="g-verse-in" class="text-input" autocapitalize="off" autocorrect="off" placeholder="Verse line (optional, e.g. 2 Corinthians 9:7)">
+      <div id="giv-list" class="giv-list"></div>
+      <div class="giv-form">
+        <input id="gv-label" class="text-input" enterkeyhint="next" placeholder="Label (optional)">
+        <input id="gv-bank" class="text-input" enterkeyhint="next" placeholder="Bank name">
+        <input id="gv-name" class="text-input" enterkeyhint="next" placeholder="Account name">
+        <input id="gv-number" class="text-input" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="Account number">
+        <button class="btn wide" id="gv-add">＋ Add account</button>
+      </div>
+      <button class="btn gold wide" id="giv-preview" style="margin-top:10px">Preview offering slide</button>
+      <div class="msg" id="giv-msg"></div>
+    </div>
+
+  </main>
+</div>
+
+<script type="module" src="control.js?v=20261114c"></script>
+<script src="dock.js?v=20261128a" defer></script>
+</body>
+</html>

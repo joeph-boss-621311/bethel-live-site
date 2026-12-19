@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Output — WLBC Bethel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261101j">
+</head>
+<body class="output">
+
+  <!-- BASE: branded background (the screen's home base). Swap assets/background.png -->
+  <div class="bg">
+    <div class="bg-fallback"><div class="mark">Word&nbsp;of&nbsp;Life&nbsp;·&nbsp;Bethel</div></div>
+    <img class="bg-img" src="assets/background.png" alt="" onerror="this.remove()">
+  </div>
+
+  <!-- readability scrim: darkens the background only when text is showing -->
+  <div class="scrim" id="scrim"></div>
+
+  <div class="stage">
+    <div class="layer" id="scripture">
+      <div class="wrap">
+        <div class="eyebrow" id="s-ref">John 3:16</div>
+        <div class="verse" id="s-verse"></div>
+        <div class="translation" id="s-trans">King James Version</div>
+      </div>
+    </div>
+
+    <div class="layer" id="textslide">
+      <div class="wrap">
+        <div class="t-title" id="t-title"></div>
+        <div class="t-body" id="t-body"></div>
+      </div>
+    </div>
+
+    <div class="layer" id="giving">
+      <div class="wrap">
+        <div class="g-head" id="g-head">Tithes &amp; Offerings</div>
+        <div class="g-accounts" id="g-accounts"></div>
+        <div class="g-verse" id="g-verse"></div>
+      </div>
+    </div>
+
+    <div class="layer" id="song">
+      <div class="wrap">
+        <div class="song-label" id="song-label"></div>
+        <div class="song-lines" id="song-lines"></div>
+        <div class="song-foot" id="song-foot"></div>
+      </div>
+    </div>
+
+    <div class="layer" id="timer">
+      <div class="wrap">
+        <div class="tm-title" id="tm-title"></div>
+        <div class="tm-ring" id="tm-ring">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs><linearGradient id="tmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8e"/><stop offset="1" stop-color="#d4a62f"/></linearGradient></defs>
+            <circle class="tm-track" cx="100" cy="100" r="92"/>
+            <circle class="tm-prog" id="tm-prog" cx="100" cy="100" r="92"/>
+          </svg>
+          <div class="tm-clock" id="tm-clock">00:00</div>
+        </div>
+        <div class="tm-msg" id="tm-msg"></div>
+      </div>
+    </div>
+
+    <div class="layer" id="video">
+      <div class="v-grid" id="v-grid" data-count="1"></div>
+    </div>
+
+    <div class="layer" id="stream">
+      <div class="stream-wrap" id="stream-wrap"></div>
+    </div>
+  </div>
+
+  <div class="lower" id="lower"><div class="lower-card"><div class="lower-name" id="lower-name"></div><div class="lower-title" id="lower-title"></div></div></div>
+
+  <!-- revealed on tap/mouse-move once a stream is live: iframes/video start muted
+       (autoplay policy), this swaps them to sound following the tap itself -->
+  <button class="sound-btn" id="sound" hidden>🔊 <span>Tap for sound</span></button>
+
+  <!-- one-time prompt if the browser hasn't been granted camera access yet (hover to reveal) -->
+  <div class="enable" id="enable">
+    <b>Enable cameras</b>
+    <span>Tap once to let this screen use the connected cameras</span>
+  </div>
+
+  <!-- fullscreen toggle (revealed on mouse move / tap) — for phones & laptops -->
+  <button class="fs-btn" id="fs" title="Toggle fullscreen">⛶ <span>Fullscreen</span></button>
+
+  <!-- discreet per-feed status (revealed on mouse move / tap): connecting / can't connect -->
+  <div class="feed-status" id="feed-status"></div>
+
+  <div class="status" id="dot"></div>
+
+  <script type="module" src="output.js?v=20260815a"></script>
+</body>
+</html>
